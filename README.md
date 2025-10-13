@@ -1,6 +1,6 @@
 # Useful
-Repo for useful things
 
+Repo for useful things
 
 ## Mount share
 
@@ -10,9 +10,14 @@ sudo mkdir -p /mnt/nas
 sudo mount -t cifs '//192.168.0.1/ShareName' /mnt/nas -o username=youruser,password=yourpass,vers=3.0
 ```
 
+## Rsync
 
+```bash
+rsync -rltvh --delete --dry-run --exclude='@Recently-Snapshot' --exclude='@Recycle' --itemize-changes /mnt/nas/ /mnt/f/NAS-COPY-17-08-2025/ > /home/robin/log.txt
+```
 
-## Change SI timestamps 
+## Change SI timestamps
+
 ```bash
 #FileCreateDate, FileModifyDate = SI timestamps
 #DateTimeOriginal date value which is copied
@@ -20,13 +25,16 @@ exiftool "-FileCreateDate<DateTimeOriginal" "-FileModifyDate<DateTimeOriginal" I
 ```
 
 ## Install HEVC codec
+
 ```bash
 #https://www.reddit.com/r/Windows11/comments/xtu786/does_anyone_know_how_to_get_the_hevc_codec_for/
 #https://www.codecguide.com/media_foundation_codecs.htm
 # Microsoft.HEVCVideoExtension_2.3.8.0_neutral_~_8wekyb3d8bbwe.AppxBundle -> 54779971af7ef5cab6753a5147dfe8d2
 Add-AppxPackage -Path .\Microsoft.HEVCVideoExtension_2.3.8.0_neutral_~_8wekyb3d8bbwe.AppxBundle
 ```
+
 ## Recursively delete empty folders
+
 ```bash
 find . -type d -empty -delete
 Get-ChildItem -Directory -Recurse |
