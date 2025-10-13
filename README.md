@@ -26,3 +26,12 @@ exiftool "-FileCreateDate<DateTimeOriginal" "-FileModifyDate<DateTimeOriginal" I
 # Microsoft.HEVCVideoExtension_2.3.8.0_neutral_~_8wekyb3d8bbwe.AppxBundle -> 54779971af7ef5cab6753a5147dfe8d2
 Add-AppxPackage -Path .\Microsoft.HEVCVideoExtension_2.3.8.0_neutral_~_8wekyb3d8bbwe.AppxBundle
 ```
+## Recursively delete empty folders
+```bash
+find . -type d -empty -delete
+Get-ChildItem -Directory -Recurse |
+  Sort-Object -Property { ($_.FullName -split '[\\/]').Count } -Descending |
+  Where-Object { -not (Get-ChildItem $_.FullName -Force -ErrorAction SilentlyContinue) } |
+  Remove-Item -Force
+gci -dir -r | sort {($_.FullName -split '[\\/]').Count} -desc | ?{-not (gci $_ -force)} | ri -force
+```
