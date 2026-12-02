@@ -3,7 +3,7 @@
 1. everything that needs to be converted needs to be in source folder
 
 ## ps
-
+```
 $sourceFolders = Get-ChildItem -LiteralPath . -Directory -Recurse -Filter 'source'
 
 foreach ($source in $sourceFolders) {
@@ -18,8 +18,9 @@ foreach ($source in $sourceFolders) {
         }
     }
 }
+```
 ## bash
-
+```
 (
   shopt -s nullglob dotglob
   find . -type d -name source -print0 |
@@ -34,3 +35,4 @@ foreach ($source in $sourceFolders) {
       done
     done
 )
+```
